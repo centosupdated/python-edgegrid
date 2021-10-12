@@ -2,8 +2,8 @@
 
 Summary: {OPEN} client authentication protocol for python-requests
 Name: python-edgegrid
-Version: 1.1.1
-Release: 10%{?dist}
+Version: 1.2.0
+Release: 1%{?dist}
 Source0: %{pypi_source}
 License: ASL 2.0
 BuildArch: noarch
@@ -19,6 +19,10 @@ that provides the Akamai {OPEN} Edgegrid Authentication scheme.
 Summary:	%{summary}
 BuildRequires:	python3-devel
 BuildRequires:	python3-setuptools
+
+# Dependencies for tests
+BuildRequires:	python3dist(requests)
+
 %{?python_provide:%python_provide python3-edgegrid}
 
 %description -n python3-edgegrid
@@ -38,17 +42,16 @@ find akamai -name '*.py' -exec sed -r -e 's|^#!/usr/bin/env.*|#|' -i '{}' ';'
 %build
 %py3_build
 
+%check
+# upstream uses custom test runner in this module
+%{__python3} -m akamai.edgegrid.test.test_edgegrid
+
 %install
 %py3_install
 
 %files -n python3-edgegrid
 %doc README.rst
 %license LICENSE
-
-# Upstream installs a test suite, but it doesn't actually work.
-# Probably was never intended to include this in the install.
-# https://github.com/akamai/AkamaiOPEN-edgegrid-python/issues/36
-%exclude %{python3_sitelib}/akamai/edgegrid/test/
 
 %{python3_sitelib}/edgegrid_python*.egg-info/
 %{python3_sitelib}/edgegrid_python*.pth
@@ -57,6 +60,16 @@ find akamai -name '*.py' -exec sed -r -e 's|^#!/usr/bin/env.*|#|' -i '{}' ';'
 
 
 %changelog
+* Tue Aug 17 2021 Rohan McGovern <rmcgover@redhat.com> - 1.2.0-1
+- New upstream release
+- Enable tests in %check
+
+* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.1-12
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
+* Fri Jun 04 2021 Python Maint <python-maint@redhat.com> - 1.1.1-11
+- Rebuilt for Python 3.10
+
 * Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.1-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
 
